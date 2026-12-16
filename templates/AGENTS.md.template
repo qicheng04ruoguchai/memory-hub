@@ -1,0 +1,20 @@
+# AGENTS.md — Notion Memory Hub 工程协作规范模板
+
+> 适用于 Cursor、Codex、Antigravity、Claude Code 等支持 Notion MCP 的本地工程 Agent。请将 `<...>` 替换为 `config/hub_ids.local.yaml` 中的真实 ID。
+
+## 1. 唯一记忆与云端技能入口
+- **Memory Hub Root**: `<MEMORY_HUB_ROOT_ID>`
+- **System / Index**: `<INDEX_PAGE_ID>`
+- **System / Skills Data Source**: `collection://<SKILLS_DS_ID>`
+- **Shared / Projects Data Source**: `collection://<PROJECTS_DS_ID>`
+- 会话启动时优先调用 `notion-get-enabled-skills` 获取云端已启用的 Skills。
+
+## 2. 检索与写入事务护栏
+1. **只读优先**：使用 `rows` 模式或精确 ID `fetch`，仅在定时增量同步时拉取 `Last Edited > last_sync_at` 的变动页以节省 Token。
+2. **先审后写**：未经用户明确批准，禁止调用任何 Notion 写入、建页、建库或评论工具。
+3. **防冲突与防重复**：写前重读目标页确认 `Last Edited` 未冲突；遇到网络超时先查重再决定是否重试；写后必须回读核验完整性与无残留占位符。
+4. **真相源分离**：原始代码、模型权重、大体积数据与全量日志保留在本地/Git 仓库，Notion 仅存高信噪比结构化结论、关键指标表、决策与边界。
+
+## 3. 隐私与命名红线
+- 严格执行 `01 Scope and Privacy`：零真实姓名、零地理位置/国籍/院校/企业标识、零含用户名的路径（使用匿名环境名与项目代号）。
+- 严禁在规则、标题与元数据中自行添加 `v*` 版本号后缀（保留仓库固有路径名除外）。

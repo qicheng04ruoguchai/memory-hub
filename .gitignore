@@ -1,0 +1,13 @@
+# Local configuration containing real Notion IDs (never commit)
+config/hub_ids.local.yaml
+*.local.yaml
+*.local.json
+.env
+.env.*
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

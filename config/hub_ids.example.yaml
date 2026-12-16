@@ -1,0 +1,34 @@
+# Copy this file to config/hub_ids.local.yaml and fill in your real Notion IDs.
+# config/hub_ids.local.yaml is gitignored by default to prevent accidental ID leakage.
+
+memory_hub:
+  root_page_id: "<MEMORY_HUB_ROOT_ID>"
+
+system:
+  page_id: "<SYSTEM_PAGE_ID>"
+  policy_page_id: "<POLICY_PAGE_ID>"
+  index_page_id: "<INDEX_PAGE_ID>"
+  templates_page_id: "<TEMPLATES_PAGE_ID>"
+  changelog_page_id: "<CHANGELOG_PAGE_ID>"
+  skills_database_id: "<SKILLS_DB_ID>"
+  skills_data_source: "collection://<SKILLS_DS_ID>"
+
+personal:
+  page_id: "<PERSONAL_PAGE_ID>"
+  thinking_style_page_id: "<THINKING_STYLE_PAGE_ID>"
+
+shared:
+  page_id: "<SHARED_PAGE_ID>"
+  principles_page_id: "<PRINCIPLES_PAGE_ID>"
+  projects_database_id: "<PROJECTS_DB_ID>"
+  projects_data_source: "collection://<PROJECTS_DS_ID>"
+  knowledge_database_id: "<KNOWLEDGE_DB_ID>"
+  knowledge_data_source: "collection://<KNOWLEDGE_DS_ID>"
+  experience_database_id: "<EXPERIENCE_DB_ID>"
+  experience_data_source: "collection://<EXPERIENCE_DS_ID>"
+  memoranda_page_id: "<MEMORANDA_PAGE_ID>"
+
+review:
+  page_id: "<REVIEW_PAGE_ID>"
+  review_queue_database_id: "<REVIEW_QUEUE_DB_ID>"
+  review_queue_data_source: "collection://<REVIEW_QUEUE_DS_ID>"
